@@ -1,7 +1,7 @@
 # Period 3: Reading Reflections
 
 ## Summary
-This section's overall theme is **Project Management** as we examine techniques to gather requirements, create an architecture, brainstorm features, how to estimate costs, and how to test.  We look at using UML to draw architecture--to remove software's invisibility characteristic.  
+This section's overall theme is **Project Management** as we examine techniques to gather requirements, create an architecture, brainstorm features, how to estimate costs, and do a security review.  We look at using UML to draw architecture--to remove software's invisibility characteristic.  
 
 ### Slide Decks
 

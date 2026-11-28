@@ -1,11 +1,13 @@
 # Sprint #4: Analysis
 
 ## Overview
-Each team member will contribute to the analysis of the Discord Bot.  
+Each team member will contribute to the analysis of the Discord Bot. The goal is to identify security threats, test coverage, bad design, and technical debt in your bot. 
 
 **Task:** 
-* Identify bugs, gaps, and technical debt in your bot and start closing the gaps  
-* Complete a Security Analysis: STRIDE, Threat Tree  
+* Complete a Security Analysis using STRIDE and Threat Trees  
+* Compute Cyclomatic Complexity on your code. (To simplify, you can focus on the two long functions.)    
+* Evaluate Test coverage.  
+* Close the gaps. (Complete unfinished features, add missing tests, improve Cyclomatic Complexity) 
 
 **Deliverables:**  
 You are done if you have conducted an analysis of limitations and weaknesses in your assigned bot and completed the following:

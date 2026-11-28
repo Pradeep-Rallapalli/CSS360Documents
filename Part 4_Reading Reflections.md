@@ -5,36 +5,139 @@ This section's overall the... blah
 
 ### Slide Decks
 
-* <a href="#3.6">3.6 Security</a>  
-* <a href="#3.7">3.7 Code Reviews & Complexity</a>  
+* <a href="#3.7">3.7 Testing and Analysis</a> 
+* <a href="#3.8">3.8 Code Reviews & Complexity</a>  
 * <a href="#4.1">4.1 Facts & Falacies</a>  
 * <a href="#4.2">4.2 Airport</a>  
 
 ### Reading
 
-TODO: Add Q&A from Sprint #3 and Sprint #4.
+#### 3.8 Testing and Analysis
+\<See the Slide Deck\>  
 
-#### 3.6 Security
-IMW: Are you secure about your security  
-TODO: Get articles on STRIDE, DREAD, Threat Trees, Tools & Scripts, Security Principles 
+#### 3.8 Code Reviews & Complexity
+* [Review this -- Inspections ](https://imwrightshardcode.com/2005/07/review-this-inspections/)  
+* [10 Principles of a Good Code Review - DEV Community  (many are practices)](https://dev.to/codemouse92/10-principles-of-a-good-code-review-2eg)
+* [What Are Code Reviews? Process & How It Works | Atlassian ](https://www.atlassian.com/agile/software-development/code-reviews)
+* [What to look for in a code review | eng-practices](https://google.github.io/eng-practices/review/reviewer/looking-for.html)  
 
-
-#### 3.7 Code Reviews & Complexity
+Optional:
+* [My favorite principle for code quality | Path-Sensitive](https://www.pathsensitive.com/2018/02/making-bugs-impossible-illustrating.html) 
+* [The 11 Aspects of Good Code | Path-Sensitive ](https://www.pathsensitive.com/2023/07/the-11-aspects-of-good-code.html) 
 
 #### 4.1 Facts & Falacies
+* [Revisiting The Facts and Fallacies of Software Engineering](https://blog.codinghorror.com/revisiting-the-facts-and-fallacies-of-software-engineering/) 
+* [Facts and Fallacies of Software Engineering (O'Reilly Book)](https://learning.oreilly.com/library/view/facts-and-fallacies/0321117425/)
+* [Laws of Software Engineering](https://lawsofsoftwareengineering.com/)  
 
 #### 4.2 Airport  
 
 
-<a id="3.6"></a>
-## 3.6 Security  
-
-TODO!!!
-
 <a id="3.7"></a>
-## 3.7 Code Reviews & Complexity  
 
-TODO!!!
+## 3.7 Testing & Analysis 
+
+**According to Dijkstra, what can program testing show and what can it not show?**  
+Dijkstra said testing can show the presence of bugs but never their absence, so passing tests do not prove a program is bug-free. Debugging is the separate process of finding and eliminating bugs once they are known.
+
+**Verification vs validation: What's the difference?**  
+Verification asks *"Are we building the product right?"* meaning the software conforms to its specification. Validation asks *"Are we building the right product?"* meaning the software does what the user really requires, which customers and users judge.
+
+For example, let's say that a player of an electronic board game says, "I know this game has dice, players, and cards, but this is not the game I wanted." Is this a verification or a validation problem?   
+
+It is a *validation* problem: the software may match its specification, but it is the wrong product for the user's real needs. A *verification* problem would be a game that fails to follow its own requirements, such as not giving an advantage when rolling doubles.
+
+**Consider the componentents of a Bug. What do priority and severity mean, and how are they different?**  
+Priority is the importance of fixing the bug, considering its reproducibility, how common it is, its impact, and so on. Severity is the impact on the user or business when the bug is hit, so a rare crash can have high severity but modest priority.
+
+**What do regression tests do, and when are they most important?**  
+Regression tests confirm that updates do not break existing functionality. They matter most whenever code changes, since a new change can accidentally break features that previously worked.
+
+**What are a test scenario and a test case, and how do they differ for the requirement "Users can log in"?**  
+A test scenario is a higher-level behavior to verify, such as "Given valid credentials, when the user logs in, then the dashboard is shown." A test case is the low-level, exact procedure, with detailed steps, inputs, preconditions, and expected results. In practice scenarios blur into test cases, so the distinction matters less than testing properly.
+
+**What are white box, black box, and gray box testing?**  
+*White box* testing is done from an internal perspective with access to the source code, while *black box* testing is done from an external perspective using public interfaces and entry points. In *gray box* testing the tester studies the requirements specification and talks with the developer to learn the code's internal structure.
+
+**What is a gated check-in, and why would a team use one?**  
+A gated check-in prevents code from being checked in to the main repository until the tests pass. Teams use it to keep broken code out of the main branch.
+
+**There are _Equivalency Classes_ of test scenarios used categorize tests that are effectively the same. What are the typical classes:**
+- **Positive** (input that results in true)  
+- **Negative** (input that results in false)  
+- **Edge** (empty, large, boundary--on the edges of the expected range)  
+- **Exception** (input or environment that triggers an exception or is outside expected bounds).  
+
+Thinking in these categories helps a tester cover different kinds of input.
+
+**What are the three parts of a unit test's structure?**  
+1. **Arrange**:  sets up the preconditions  
+2. **Act**: invokes the code under test  
+3. **Assert**: verifies the expected outcome (which may include catching expected exceptions).  
+
+Note that one example of a poor test is one that only verifies that no exception was thrown. For more examples of good and bad tests, see [Practical Java: Test Guidelines.](https://java.mrstride.com/frameworks/good_tests.html)  
+
+**Why are small, single-purpose unit tests better than tests that check many things at once?**  
+When a test checks only one thing, a single failure points to a single, easy-to-identify bug. Tests that cover many things, like integration tests, make it harder to tell where the bug is, and tests that fail to be easy to use risk being turned off or ignored.
+
+**What does test coverage include?**  
+Complete and total coverage means that all code is executed, all code paths are executed, and all user scenarios are tested. A testing framework can provide code coverage statistics. In practice, it is highly unusually to have full and complete test coverage.  
+
+**How do static analysis and dynamic analysis work, and what tools are examples of each?**  
+Static analysis examines source code without executing it, detecting common errors with tools such as linters and compilers. Dynamic analysis examines the program while it runs, observing runtime behavior, memory usage, performance, and security flaws with tools such as profilers and fuzz testing.
+
+**What is the purpose of Chaos Monkey, and why is it typically run in production?**  
+Chaos Monkey, developed by Netflix, randomly shuts down servers or services to test how a system handles failure and recovers automatically. It is run in production so weaknesses show up in the real environment, which promotes resilient, fault-tolerant design but needs a carefully controlled setup.  
+
+
+<a id="3.8"></a>
+## 3.7 Code Reviews & Complexity  
+There are two goals:
+1. Improve the Programmer (*Understanding Debt*)  
+2. Improve the Code (*Technical Debt*)  
+
+### Principles and Practices  
+The table below helps draw out some principles and practices that dress both of the goals. It is intended to stretch your mind a bit--to pull you out of the mindset that all you need to do during a Code Review is to find a bug. In fact, finding a bug is quite low on the priority list of goals.  
+
+| Principle | Example Practices |
+|------------|------------|
+| **Share knowledge and learn from others** | Ask questions; explain reasoning; discuss alternatives; use reviews as mentoring opportunities; document lessons learned. |
+| **Be timely** | Review promptly; keep changes small; respond to follow-up comments quickly; avoid letting reviews sit for long periods. |
+| **Be a team player** | Be respectful, humble, supportive, and collaborative; balance praise with critique; assume good intentions; avoid "gotcha" reviews. |
+| **Focus on the code, not the person** | Use objective language; discuss the code rather than the developer; avoid blame; frame comments as observations or questions. |
+| **Look for long-term maintainability** | Evaluate technical debt; assess scalability and extensibility; consider future maintenance costs; review architectural impacts. |
+| **Ensure adequate testing** | Request test coverage; verify tests for new functionality; review test quality; ensure bugs are accompanied by regression tests. |
+| **Use frameworks and libraries appropriately** | Identify misuse of APIs; ensure adherence to framework conventions; verify secure and maintainable usage patterns. |
+| **Follow standards and conventions** | Enforce coding standards; check naming conventions; verify documentation updates; require comments that explain *why* rather than *what*. |
+| **Keep reviews focused and effective** | Limit review size; prioritize logic and design before style; automate formatting and linting checks; use clear review guidelines. |
+| **Maintain code quality and simplicity** | Identify poor design; reduce unnecessary complexity; eliminate duplication; improve readability; challenge overengineering. |
+| **Ensure correctness, reliability and security** | Find bugs; verify behavior; check edge cases; validate error handling; follow Security Principles; review production impact; test changes when appropriate. |
+
+### In the world of AI
+
+None of the above goes away with AI. However, with the advent of AI, the focus can shift. The traditional view of code review **was**:
+
+> Humans write code. Reviewers find the mistakes, weaknesses & omissions.
+
+With AI-generated code, a growing portion of the code was not written line-by-line by the developer. The reviewer's job **now becomes**:
+
+> AI writes code. Humans determine whether the solution should exist, whether it is *appropriate*, and whether it is maintainable.
+
+That shifts emphasis from implementation details toward understanding and ownership.
+
+Some tasks are now *less* central, though *not unimportant*:  catching simple syntax errors, detecting obvious bugs, enforcing formatting conventions, checking naming consistency, verifying style-guide compliance, detecting missing null checks and boilerplate guard clauses. This is because AI tools, linters, static analyzers, and automated tests are increasingly effective at those tasks.
+
+The following becomes even **more** important:  
+1. **Ensure understanding an ownership**: A developer should never approve code that they cannot explain. In the past it was generally safe to assume that the developer wrote the code and therefore understands it. No longer!! AI can generate correct-looking solutions that developers accept without comprehension. That creates **understanding debt**.  
+2. **Protect architectural integrity**: AI often produces locally reasonable code while missing broader architectural concerns.  
+3. **Preserve simplicity**: AI tends to over-engineer.  
+4. **Protect maintainability**: AI's code can be technically correct while increasing future maintenance costs. Reviewers should evaluate: readability, clarity, discoverability, consistency with existing patterns, ease of debugging. 
+5. **Ensure security**: AI occasionally introduces insecure approaches that appear legitimate.
+6. **Ensure effective tests**: The focus shifts from, "*Are there tests?*" to *"Do these tests effectively demonstrate that the AI-generated solution is actually correct?"*  AI can generate large volumes of tests that merely exercise code without validating behavior.
+
+For an AI-assisted world, the center of gravity moves from **"finding coding mistakes"** to **"evaluating decisions, understanding, and long-term consequences."**  
+
+AI is becoming increasingly good at writing code. It is still much less reliable at deciding which code should exist in the first place and how that code fits into a larger system. Those are the areas where code reviews provide the most value today.  
 
 <a id="4.1"></a>
 ## 4.1 Facts & Falacies 
