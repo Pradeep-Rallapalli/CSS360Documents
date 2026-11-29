@@ -12,9 +12,6 @@ This section's overall the... blah
 
 ### Reading
 
-#### 3.8 Testing and Analysis
-\<See the Slide Deck\>  
-
 #### 3.8 Code Reviews & Complexity
 * [Review this -- Inspections ](https://imwrightshardcode.com/2005/07/review-this-inspections/)  
 * [10 Principles of a Good Code Review - DEV Community  (many are practices)](https://dev.to/codemouse92/10-principles-of-a-good-code-review-2eg)
@@ -36,6 +33,7 @@ Optional:
 <a id="3.7"></a>
 
 ## 3.7 Testing & Analysis 
+This information comes from the Slide Deck.  
 
 **According to Dijkstra, what can program testing show and what can it not show?**  
 Dijkstra said testing can show the presence of bugs but never their absence, so passing tests do not prove a program is bug-free. Debugging is the separate process of finding and eliminating bugs once they are known.
@@ -92,7 +90,7 @@ Chaos Monkey, developed by Netflix, randomly shuts down servers or services to t
 
 <a id="3.8"></a>
 ## 3.7 Code Reviews & Complexity  
-There are two goals:
+There are two goals with Code Reviews:
 1. Improve the Programmer (*Understanding Debt*)  
 2. Improve the Code (*Technical Debt*)  
 
@@ -135,10 +133,85 @@ The following becomes even **more** important:
 5. **Ensure security**: AI occasionally introduces insecure approaches that appear legitimate.
 6. **Ensure effective tests**: The focus shifts from, "*Are there tests?*" to *"Do these tests effectively demonstrate that the AI-generated solution is actually correct?"*  AI can generate large volumes of tests that merely exercise code without validating behavior.
 
-For an AI-assisted world, the center of gravity moves from **"finding coding mistakes"** to **"evaluating decisions, understanding, and long-term consequences."**  
+For an AI-assisted world, the center of gravity moves:
+|from|to|
+|----|--|
+|finding coding mistakes|evaluating decisions, understanding, and long-term consequences|  
 
 AI is becoming increasingly good at writing code. It is still much less reliable at deciding which code should exist in the first place and how that code fits into a larger system. Those are the areas where code reviews provide the most value today.  
 
+### Code Review Comments
+
+Strong code review comments usually:
+1. Focus on the code, not the person
+   - "This method is difficult to understand"
+   - Not: "You wrote confusing code"
+
+2. Ask questions when appropriate
+   - "What was the reasoning behind this approach?"
+   - Not: "This is obviously wrong"
+
+3. Offer actionable suggestions
+   - Suggest refactoring, renaming, documentation, or testing
+   - Avoid vague criticism
+
+4. Support knowledge sharing
+   - Explain concerns and tradeoffs
+   - Encourage discussion instead of issuing commands
+
+5. Maintain a respectful, collaborative tone
+   - Assume good intentions
+   - Avoid sarcasm, blame, and personal attacks
+
+6. Balance praise with critique
+   - Recognize good decisions when they occur
+   - Reviews should improve code and strengthen team relationships
+
+### Sample Comments
+In this section, we provide some sample code review comments, evaluate it, and provide a possible rewrite. 
+
+**"This code looks like it was written by an utter beginner. It's riddled with spaghetti code and deserves a total rewrite."**  
+* **Bad**: Attacks the developer rather than discussing the code. Uses insulting language and provides no actionable guidance.  
+* **Possible rewrite:** "This method is difficult to follow because the logic is spread across several nested conditionals. Could we discuss ways to simplify the control flow or break the logic into smaller methods?"  
+
+
+**"Could you explain why you chose a linked list here instead of an ArrayList? I'm curious about the tradeoffs."**
+* **Good**: Respectful, asks a question, encourages knowledge sharing.  
+* *No rewrite needed.*  
+
+**"This variable name is terrible."**   
+* **Bad**: Vague and unhelpful. Focuses on criticism without guidance.  
+* **Possible rewrite:** "The variable name x doesn't clearly communicate its purpose. Would a name like studentCount make the intent easier to understand?"   
+
+
+**"You clearly didn't test this code."**  
+* **Bad**: Assumes developer behavior and assigns blame. 
+* **Possible rewrite:** "I noticed a case where the method throws an exception when the input is null. Was this scenario included in testing?"  
+
+
+**"Nice work. The method names make the code easy to follow."**    
+* **Good**: Specific praise that reinforces good practices. 
+* *No rewrite needed.*  
+
+
+**"Why would anyone write a loop like this?"** 
+* **Bad**: Sarcastic and disrespectful. 
+* **Possible rewrite:** "I found the loop a little difficult to follow. Could it be simplified using a helper method or a collection operation?"  
+
+**"I think this code may have duplicated logic. Could we extract a helper method to reduce repetition?"**  
+* **Good**: Focuses on the code and proposes a constructive improvement. 
+* *No rewrite needed.*  
+
+**"This is wrong."**   
+* **Bad**: Provides no explanation or guidance.  
+* **Possible rewrite:** "The calculation appears to produce incorrect results when the input is negative. Could we review that case together?"  
+
+**"This pull request is way too big."**  
+* **Partially Good**: Raises a valid concern, but lacks guidance.  
+* **Possible rewrite:** "This review is challenging because it contains many unrelated changes. For future work, could we consider splitting large changes into smaller pull requests?" 
+
+
+### Complexity 
 <a id="4.1"></a>
 ## 4.1 Facts & Falacies 
 
@@ -148,3 +221,4 @@ TODO!!!
 ## 4.2 Airport 
 
 TODO!!!
+
