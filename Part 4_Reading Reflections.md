@@ -89,7 +89,8 @@ Chaos Monkey, developed by Netflix, randomly shuts down servers or services to t
 
 
 <a id="3.8"></a>
-## 3.7 Code Reviews & Complexity  
+## 3.8 Code Reviews & Complexity  
+
 There are two goals with Code Reviews:
 1. Improve the Programmer (*Understanding Debt*)  
 2. Improve the Code (*Technical Debt*)  
@@ -168,7 +169,7 @@ Strong code review comments usually:
    - Reviews should improve code and strengthen team relationships
 
 ### Sample Comments
-In this section, we provide some sample code review comments, evaluate it, and provide a possible rewrite. 
+In this section, we focus on the **voice** of the comments. Here w provide some sample code review comments, evaluate the voice and how appropriate it is (or is not), and then provide a possible rewrite. 
 
 **"This code looks like it was written by an utter beginner. It's riddled with spaghetti code and deserves a total rewrite."**  
 * **Bad**: Attacks the developer rather than discussing the code. Uses insulting language and provides no actionable guidance.  
@@ -211,7 +212,51 @@ In this section, we provide some sample code review comments, evaluate it, and p
 * **Possible rewrite:** "This review is challenging because it contains many unrelated changes. For future work, could we consider splitting large changes into smaller pull requests?" 
 
 
-### Complexity 
+### Cyclomatic \& Congitive Complexity 
+**Cyclomatic complexity**  
+Developed by Thomas McCabe in 1976 in his paper, ["A complexity measure"](https://ieeexplore.ieee.org/document/7725232), Cyclomatic Complexity is a software metric that measures the number of linearly independent paths through a method or function, giving an indication of its complexity. The metric is objective, avoiding subjective viewpoints, which makes the metric quite valuable. Some literature says that higher complexity indicates that the method is harder to understand and maintain, but there is another metric we can use for that--Cognitive Complexity. While hard-to-read code will likely have a high cycolomatic complexity, easy-to-read code may also have high cyclomatic complexity. A better use of the Cyclomatic Complexity metric is as **an indicator of how many tests the code needs**. 
+
+**Cognitive Complexity** 
+Cognitive complexity is a metric that quantifies the mental effort developers need to understand and maintain code. Unlike traditional metrics like cyclomatic complexity, which count execution paths, cognitive complexity emphasizes human comprehension, accounting for factors such as control flow, nesting depth, and code readability. It captures both structural intricacies and the psychological load imposed on developers when reasoning about code.  
+
+#### Calculating Cyclomatic Complexity
+The formal definition comes from graph theory: `M = E - N + 2P`, where `E` is the number of edges in the control-flow graph, `N` the number of nodes, and `P` the number of connected components (almost always 1 for a single function). In practice, no tool builds an explicit graph anymore - they walk the abstract syntax tree and increment a counter for every decision point: `if`, `else` `if`, `for`, `while`, `case`, `switch`, ternary expressions, and boolean operators (`&&`, `||`) inside a condition. A function with zero branches starts at 1; each additional decision point adds one.
+
+> The simple "decisions + 1" rule is often used: **V(G)=Number of decision points+1**. This simpler definition is often taught in introductory software engineering courses.The rule assumes a straightforward control structure, which will be true in most cases.  
+
+<figure style="margin: 2rem 0; padding: 1rem; background-color: #fff; border-radius: .5rem; display:flex; justify-content:center; flex-direction:column; align-items:center;"><svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" role="img" aria-label="Diagram showing a function's control flow graph with branch points, each adding one to the cyclomatic complexity count starting from a base of 1" style="display: block; width: 100%; max-width: 700px; height: auto; overflow: visible;"><circle cx="60" cy="40" r="16" style="fill:oklch(88.2% .059 254.128); stroke:oklch(62.3% .214 259.815);" stroke-width="1.5"></circle><text x="60" y="45" text-anchor="middle" font-size="11" font-weight="700" style="fill:oklch(42.4% .199 265.638);">1</text><text x="60" y="70" text-anchor="middle" font-size="10" style="fill:oklch(44.6% .03 256.802);">start</text><line x1="76" y1="40" x2="150" y2="40" style="stroke:oklch(70.7% .022 261.325);" stroke-width="2" marker-end="url(#arrowc)"></line><rect x="150" y="20" width="90" height="40" rx="8" style="fill:oklch(96.2% .059 95.617); stroke:oklch(76.9% .188 70.08);" stroke-width="1.5"></rect><text x="195" y="44" text-anchor="middle" font-size="11" font-weight="600" style="fill:oklch(55.5% .163 48.998);">if (a)</text><line x1="240" y1="40" x2="310" y2="40" style="stroke:oklch(70.7% .022 261.325);" stroke-width="2" marker-end="url(#arrowc)"></line><text x="275" y="30" text-anchor="middle" font-size="10" font-weight="700" style="fill:oklch(66.6% .179 58.318);">+1</text><rect x="310" y="20" width="90" height="40" rx="8" style="fill:oklch(96.2% .059 95.617); stroke:oklch(76.9% .188 70.08);" stroke-width="1.5"></rect><text x="355" y="44" text-anchor="middle" font-size="11" font-weight="600" style="fill:oklch(55.5% .163 48.998);">for (i)</text><line x1="400" y1="40" x2="470" y2="40" style="stroke:oklch(70.7% .022 261.325);" stroke-width="2" marker-end="url(#arrowc)"></line><text x="435" y="30" text-anchor="middle" font-size="10" font-weight="700" style="fill:oklch(66.6% .179 58.318);">+1</text><rect x="470" y="20" width="110" height="40" rx="8" style="fill:oklch(96.2% .059 95.617); stroke:oklch(76.9% .188 70.08);" stroke-width="1.5"></rect><text x="525" y="44" text-anchor="middle" font-size="11" font-weight="600" style="fill:oklch(55.5% .163 48.998);">case x, y</text><line x1="580" y1="40" x2="640" y2="40" style="stroke:oklch(70.7% .022 261.325);" stroke-width="2" marker-end="url(#arrowc)"></line><text x="610" y="30" text-anchor="middle" font-size="10" font-weight="700" style="fill:oklch(66.6% .179 58.318);">+2</text><circle cx="660" cy="40" r="20" style="fill:oklch(93.6% .032 17.717); stroke:oklch(63.7% .237 25.331);" stroke-width="2"></circle><text x="660" y="45" text-anchor="middle" font-size="13" font-weight="700" style="fill:oklch(50.5% .213 27.518);">6</text><text x="350" y="130" text-anchor="middle" font-size="14" style="fill:oklch(44.6% .03 256.802);">Base of 1, plus one for each decision point along the way</text><rect x="150" y="160" width="130" height="50" rx="8" style="fill:oklch(97.9% .021 166.113); stroke:oklch(76.5% .177 163.223);" stroke-width="1"></rect><text x="215" y="182" text-anchor="middle" font-size="10" font-weight="700" style="fill:oklch(50.8% .118 165.612);">1-10</text><text x="215" y="198" text-anchor="middle" font-size="9" style="fill:oklch(44.6% .03 256.802);">simple</text><rect x="290" y="160" width="130" height="50" rx="8" style="fill:oklch(98.7% .022 95.277); stroke:oklch(82.8% .189 84.429);" stroke-width="1"></rect><text x="355" y="182" text-anchor="middle" font-size="10" font-weight="700" style="fill:oklch(55.5% .163 48.998);">11-20</text><text x="355" y="198" text-anchor="middle" font-size="9" style="fill:oklch(44.6% .03 256.802);">moderate</text><rect x="430" y="160" width="130" height="50" rx="8" style="fill:oklch(98% .016 73.684); stroke:oklch(75% .183 55.934);" stroke-width="1"></rect><text x="495" y="182" text-anchor="middle" font-size="10" font-weight="700" style="fill:oklch(55.3% .195 38.402);">21-50</text><text x="495" y="198" text-anchor="middle" font-size="9" style="fill:oklch(44.6% .03 256.802);">complex</text><rect x="570" y="160" width="110" height="50" rx="8" style="fill:oklch(97.1% .013 17.38); stroke:oklch(70.4% .191 22.216);" stroke-width="1"></rect><text x="625" y="182" text-anchor="middle" font-size="10" font-weight="700" style="fill:oklch(50.5% .213 27.518);">50+</text><text x="625" y="198" text-anchor="middle" font-size="9" style="fill:oklch(44.6% .03 256.802);">untestable</text><defs><marker id="arrowc" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" style="fill:oklch(70.7% .022 261.325);"></path></marker></defs></svg><figcaption style="text-align:center; font-size: .875rem; line-height: 1.42857143; color:oklch(55.1% .027 264.364); margin-top: .5rem;">Each decision point adds to the count; the widely used bands run from "simple" to "effectively untestable" as the score climbs.</figcaption></figure>
+
+Example:
+```java
+public int f(int x, int y) {
+	if (x > 0 && y > 0) {   // decision(s)
+    	return x + y;
+	} else {
+    	return 0;
+	}
+}
+```
+V(G) = 2 or 3, depending on the convention used.  
+
+**Convention 1:** Count only control-flow statements
+```
+Base complexity = 1
+`if` = +1
+Cyclomatic Complexity = 2
+```
+
+**Convention 2:** Count boolean operators (&&, ||) as additional decisions  
+```
+Base complexity = 1
+`if` = +1  
+`&&` = +1 (because it introduces another independent condition)  
+Cyclomatic Complexity = 3   
+```
+#### Cognitive Complexity
+Cognitive Complexity is a software metric that estimates how difficult code is for a person to read, understand, and reason about. Unlike Cyclomatic Complexity, which measures the number of possible execution paths through a program, Cognitive Complexity focuses on the mental effort required to follow the logic. Code becomes more cognitively complex when it contains deeply nested conditionals, loops within loops, complicated branching structures, or other constructs that force readers to keep track of multiple levels of logic at the same time.  
+
+Cognitive Complexity is calculated using a set of rules that assign points to control-flow structures such as if statements, loops, and exception handling blocks, with additional penalties for nesting. As a result, two methods can have the same Cyclomatic Complexity but different Cognitive Complexity scores if one is significantly harder to understand. Developers use Cognitive Complexity as an indicator of maintainability because code with lower cognitive complexity is generally easier to review, debug, test, and modify. While no metric can perfectly measure readability, Cognitive Complexity provides a useful way to identify methods that may benefit from simplification or refactoring.  
+
 <a id="4.1"></a>
 ## 4.1 Facts & Falacies 
 
