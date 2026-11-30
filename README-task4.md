@@ -6,12 +6,15 @@ Each team member will contribute to the analysis of the Discord Bot. The goal is
 **Tasks:** 
 * TEAM:  
    - Complete a Security Analysis using STRIDE  
-   - Create an draw a Threat Tree  
+   - Create and draw a Threat Tree  
    - Create a v2.0 Tag in GitHub     
 * INDIVIDUAL:
-   - Compute Cyclomatic Complexity on your own personal code. (To simplify, you can focus on just two long functions.)    
+   - Compute Complexity Analysis on your own personal code.      
    - Write Unit Tests (or have AI write Tests) if you haven't already.  
-   - Evaluate Test coverage on the project. Copy and submit to Canvas only the numbers related to the code you delivered. If your code is *"untestable"*, provide an explanation for why that is.      
+   - Evaluate Test coverage on the project. Copy and submit to Canvas only the numbers related to the code you delivered. If your code is *"untestable"*, provide an explanation for why that is.  
+   - Use AI to implement Fuzz tests of your contributions. If your contributions cannot be Fuzz Tested, provide an explanation for why that is. Otherwise, copy and submit to Canvas two things:  
+      - The `fuzz.test.js` file that does the testing.
+      - The output generated from running the tests.    
 
 **Deliverables:**  
 Your TEAM will have a `report.md` file in your project that has:  
@@ -19,44 +22,21 @@ Your TEAM will have a `report.md` file in your project that has:
 * **Required**: A picture of your HAND DRAWN Attack Tree (or Threat Tree).  
 * **Optional**: In addition to the hand drawn tree, you may ALSO choose to convert your hand drawn tree into `mermaid` markup. You can use AI to interpret your drawing and convert it for you, or do it manually.  
 
+> *Use Template*: There is a Template document in Canvas to help with this Individual work. There is also an example document.  
+
 In **Canvas**, each INDIVIDUAL will submit a document that includes:  
-* Cyclomatic Complexity analysis on 2+ long functions.
-   - Provide numbers.  
-   - Explain whether you think these numbers are good or bad.  
+* Complexity Analysis on your *longest function*  
+   - Provide the `Cyclomatic Complexity` number and the category (Simple, Moderate, Complex, Unstable). Show the math that shows how you arrived at the number.    
+   - Have AI conduct a *subjective* `Cognitive Complexity` Analysis of the function.  
    - Have AI help you rewrite the code to improve the complexity.  
-   - After the rewrite, do you think the code is better? Less bug prone? More understandable?  
+   - After the rewrite, reflect on the new code. Do you think the code is better? Less bug prone? More understandable?  
 * Test Coverage Numbers  
-   - Write Tests if needed  
+   - Write tests if needed  
    - Run a coverage test  
    - Delete lines that is not related to your own code  
-
-## Fuzz Testing
-You will use **property-based testing**: generate many varied inputs and check rules that should always hold. With `fast-check`, a failure is reduced to a smaller example that helps reveal the bug. [fast-check introduction](https://fast-check.dev/docs/introduction/getting-started/)
-
-Your bot already uses Node's test runner, so it would fit into the existing `test` directory.
-
-The process should be:
-
-1. Install `fast-check` as a development dependency in Codespaces: `npm install --save-dev fast-check`.
-2. Add a test file such as `test/fuzz.test.js`.
-3. Generate inputs and assert expected behavior.
-4. Run it with `node --test test/fuzz.test.js`, or include it in your existing `npm test`.
-5. Use AI to help you identify useful targets and to create *useful* fuzz tests.  
-
-**Choose the expected behavior first.** *"Never throws"* is often too broad: rejecting an invalid filename with an error is correct behavior. A useful fuzzer distinguishes expected rejection from crashes, corrupt data, or incorrect results.
-
-Use temporary files, reset shared state between generated cases, and mock Discord requests so tests stay isolated. When a failure appears, use fast-check's reported seed and replay path to reproduce it, then keep the smallest failing example as a regression test. [Configuration](https://fast-check.dev/docs/configuration/)
-
-### Stride's Bot Specifics
-Useful targets in Stride's bot include:
-| Target | Inputs to generate | Rule to check |
-|---|---|---|
-| Reminders | Messages, durations, timestamps | Valid durations produce the expected due time and preserve the message |
-| Section selection | Server IDs and selection sequences | One server’s selection never changes another server’s selection |
-| Section filenames | Unknown names and traversal strings | Only discovered CSV files can be selected |
-| Command handlers | Missing options, empty text, unusual characters | Inputs receive a valid response or an intentional validation error |
-| Polls | Vote, change-vote, and close sequences | Counts stay consistent and closed polls reject further votes |
-
+* Fuzz Test Results  
+   - Have AI help you implement Fuzz Tests
+   - Run your tests and include the output
 
 
 ## Tests
@@ -113,8 +93,50 @@ Each student will submit their own report. Generate a full report (as shown belo
 ℹ all files        |  60.79 |    74.55 |   76.35 | 
 ℹ -----------------------------------------------------------------------------
 ℹ end of coverage report
-```
+``` 
 
+## Fuzz Testing
+Use AI to help you complete the following.  
+
+You will use **property-based testing**: generate many varied inputs and check rules that should always hold. With `fast-check`, a failure is reduced to a smaller example that helps reveal the bug. [fast-check introduction](https://fast-check.dev/docs/introduction/getting-started/)
+
+Your bot should alread use Node's test runner with a `test` directory. You should create a `test/fuss.test.js` file.
+
+The process should be:
+
+1. Install `fast-check` as a development dependency in Codespaces: `npm install --save-dev fast-check`.
+2. Add a test file such as `test/fuzz.test.js`.
+3. Generate inputs and assert expected behavior.
+4. Run it with `node --test test/fuzz.test.js`, or include it in your existing `npm test`.
+5. Use AI to help you identify useful targets and to create *useful* fuzz tests.  
+
+**Choose the expected behavior first.** *"Never throws"* is often too broad: rejecting an invalid filename with an error is correct behavior. A useful fuzzer distinguishes expected rejection from crashes, corrupt data, or incorrect results.
+
+Use temporary files, reset shared state between generated cases, and mock Discord requests so tests stay isolated. When a failure appears, use fast-check's reported seed and replay path to reproduce it, then keep the smallest failing example as a regression test. [Configuration](https://fast-check.dev/docs/configuration/)
+
+#### Example Fuzz Test Output
+
+```
+PS C:\Users\jstride\git\discord-stride-bot> npm run test:fuzz    
+
+> discord-bot-starter-js@1.0.0 test:fuzz
+> node --test test/fuzz.test.js
+
+✔ fuzz: reminders preserve text and timing through storage and removal (428.0033ms)
+✔ fuzz: section selection sequences remain isolated by server (764.5394ms)
+✔ fuzz: unknown section filenames are rejected without changing selection (337.1512ms)
+✔ fuzz: poll vote/reset sequences match independent counts and scores (2129.7839ms)
+✔ fuzz: invalid poll selections never change stored votes or scores (276.1059ms)
+✔ fuzz: reminder command rejects missing and malformed durations (1.2069ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4083.6056
+```
 ## Extras
 If we had time, we could do the following, but these are NOT required:  
    - Examine your code for technical debt and code smells.  
