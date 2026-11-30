@@ -94,6 +94,41 @@ Each student will submit their own report. Generate a full report (as shown belo
 ℹ -----------------------------------------------------------------------------
 ℹ end of coverage report
 ``` 
+### Explanation of Code Coverage
+Each column measures a different aspect of what your tests execute:
+
+| Column | What it measures | What a gap suggests |
+|---|---|---|
+| **Line** | Percentage of executable source lines run during tests. | Some code has never been exercised. |
+| **Branch** | Percentage of alternative execution paths exercised, such as both outcomes of an `if`. | Tests may cover the normal case but miss errors, boundaries, or other choices. |
+| **Funcs** | Percentage of functions called at least once. | Some functions have never been exercised. |
+
+For example:
+
+```js
+function divide(a, b) {
+  if (b === 0) {
+    throw new Error('Cannot divide by zero');
+  }
+  return a / b;
+}
+```
+
+Testing only `divide(10, 2)` gives **100% function coverage**, because the function was called. Line coverage is incomplete because the `throw` never runs. Branch coverage is incomplete because the zero-denominator path was never taken.
+
+**Function coverage is the most basic:** it shows that a function was entered, but says little about what happened inside.
+
+**Line coverage is a useful baseline:** it reveals untested code, but high coverage can hide untested decisions.
+
+**Branch coverage is generally the most revealing of these three**, especially for validation-heavy code such as `createPoll`. Testing valid input alone misses the rejection paths for invalid names, answer counts, indexes, and timeouts.
+
+None measures whether the tests make good assertions. Even 100% in all three can miss incorrect results or important input combinations. Prioritize meaningful checks of critical behavior, then use coverage to find gaps.  
+
+These tests do NOT include a **Path coverage** which measures the percentage of distinct execution paths through a function that tests exercise. 
+
+Branch coverage checks that each decision’s outcomes have been exercised. Path coverage goes further by checking combinations of those outcomes. For example, two independent `if` statements can produce four paths; tests could cover both outcomes of each statement without covering all four combinations.
+
+Path coverage is more demanding, but **often impractical**: the number of paths grows rapidly, loops can create unlimited paths, and some combinations are impossible. That’s why coverage tools commonly report line, branch, and function coverage instead.  
 
 ## Fuzz Testing
 Use AI to help you complete the following.  
