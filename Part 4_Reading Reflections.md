@@ -391,9 +391,9 @@ Glass cites several respected software thinkers who argue that code reading is a
 * Bill Gates is quoted as saying that one of the best ways to become a programmer is to study great programs written by others.
 
 <a id="4.2"></a>
-## Facts and Fallacies of Software Engineering
-Robert L. Glass's 55 Facts
-The book organizes its facts into four major categories: **Management**, **Life Cycle**, **Quality**, and **Research**. The list below is based on the book's table of contents and chapter organization. [[searchwork...anford.edu]](https://searchworks.stanford.edu/selections/13755519), [[cs.tau.ac.il]](https://www.cs.tau.ac.il/~tyshbe/FactsAndFallaciesOfSoftwareEngineering.htm), [[oreilly.com]](https://www.oreilly.com/library/view/facts-and-fallacies/0321117425/bk01-toc.html)
+## Facts of Software Engineering
+
+The book by Robert L. Glass organizes 55 facts into four major categories: **Management**, **Life Cycle**, **Quality**, and **Research**. The list below is based on the book's table of contents and chapter organization.  [[oreilly.com]](https://www.oreilly.com/library/view/facts-and-fallacies/0321117425/bk01-toc.html)
 
 ### 1. About Management
 #### People
