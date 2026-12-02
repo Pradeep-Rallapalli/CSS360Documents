@@ -8,7 +8,7 @@ This section's overall the... blah
 * <a href="#3.7">3.7 Testing and Analysis</a> 
 * <a href="#3.8">3.8 Code Reviews & Complexity</a>  
 * <a href="#4.1">4.1 Falacies of Software Engineering</a>
-* <a href="#4.2">4.2 Fact of Software Engineeringh</a>  
+* <a href="#4.2">4.2 Facts of Software Engineering</a>  
 * <a href="#4.3">4.3 Laws of Software Engineering</a> 
 
 ### Reading
@@ -23,12 +23,13 @@ Optional:
 * [My favorite principle for code quality | Path-Sensitive](https://www.pathsensitive.com/2018/02/making-bugs-impossible-illustrating.html) 
 * [The 11 Aspects of Good Code | Path-Sensitive ](https://www.pathsensitive.com/2023/07/the-11-aspects-of-good-code.html) 
 
-#### 4.1 Facts & Falacies
+#### 4.1 - 4.2 Facts & Falacies of Software Engineering
 * [Revisiting The Facts and Fallacies of Software Engineering](https://blog.codinghorror.com/revisiting-the-facts-and-fallacies-of-software-engineering/) 
 * [Facts and Fallacies of Software Engineering (O'Reilly Book)](https://learning.oreilly.com/library/view/facts-and-fallacies/0321117425/)
-* [Laws of Software Engineering](https://lawsofsoftwareengineering.com/)  
+ 
 
-
+#### 4.3 Laws of Software Engineering
+* [Laws of Software Engineering](https://lawsofsoftwareengineering.com/)   
 
 <a id="3.7"></a>
 
@@ -259,7 +260,7 @@ Cognitive Complexity is calculated using a set of rules that assign points to co
 
 <a id="4.1"></a>
 ## 4.1 Facts & Falacies 
-The following is a summary of 10 Fallacies found in [Chapter 5\. About Management \| Facts and Fallacies of Software Engineering](https://learning.oreilly.com/library/view/facts-and-fallacies/0321117425/ch07.html) 
+The following is a summary of 10 Fallacies found in [Facts and Fallacies of Software Engineering](https://learning.oreilly.com/library/view/facts-and-fallacies/0321117425/ch07.html) 
 
 ### List of Fallacies
 **About Management**  
@@ -283,7 +284,7 @@ These ideas connect strongly to Brooks' *No Silver Bullet*: both authors argue t
 8. “Given enough eyeballs, all bugs are shallow.”  
 9. The way to predict future maintenance costs and to make product replacement decisions is to look at past cost data.
 
-A concise takeaway of Chapter 6:
+A concise takeaway of falacies 6-9 is:
 
 > Software life-cycle activities such as testing, reviews, and maintenance are more complicated than popular slogans suggest. Effective software engineering depends on informed judgment and evidence-based practices rather than appealing but unsupported rules of thumb.
 
@@ -296,7 +297,7 @@ This chapter connects well with Brooks' *No Silver Bullet*: both emphasize that 
 > Great programmers are not just good code writers; they are also expert code **readers**. Learning to **understand** existing software may be as important as learning to create new software. 
 
 
-### Chapter 5: About Management
+### About Management
 
 The chapter presents a series of common management beliefs that Glass argues are either false, oversimplified, or misapplied.
 
@@ -336,8 +337,7 @@ Glass argues that estimating lines of code (LOC) is often just as difficult as e
 
 **Key lesson:** Software estimation remains difficult, and LOC is often a weak predictor of effort.
 
-
-### Chapter 6: About the Life Cycle
+### About the Life Cycle
 
 This chapter presents several software engineering practices that are commonly believed to be effective, but which Glass argues are oversimplified, unsupported, or outright wrong.
 
@@ -361,7 +361,7 @@ He also points out that replacing old software is often far harder than organiza
 
 **Key lesson:** Historical maintenance data alone is a poor basis for predicting future maintenance effort or deciding when to replace a system. 
 
-### Chapter 7: About Education 
+### About Education 
 
 This chapter contains a single educational fallacy that Glass believes has significantly shaped the way programming is taught.
 
