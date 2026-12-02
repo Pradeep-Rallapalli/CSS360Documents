@@ -7,8 +7,9 @@ This section's overall the... blah
 
 * <a href="#3.7">3.7 Testing and Analysis</a> 
 * <a href="#3.8">3.8 Code Reviews & Complexity</a>  
-* <a href="#4.1">4.1 Facts & Falacies</a>  
-* <a href="#4.2">4.2 Airport</a>  
+* <a href="#4.1">4.1 Falacies of Software Engineering</a>
+* <a href="#4.2">4.2 Fact of Software Engineeringh</a>  
+* <a href="#4.3">4.3 Laws of Software Engineering</a> 
 
 ### Reading
 
@@ -27,7 +28,6 @@ Optional:
 * [Facts and Fallacies of Software Engineering (O'Reilly Book)](https://learning.oreilly.com/library/view/facts-and-fallacies/0321117425/)
 * [Laws of Software Engineering](https://lawsofsoftwareengineering.com/)  
 
-#### 4.2 Airport  
 
 
 <a id="3.7"></a>
@@ -259,11 +259,405 @@ Cognitive Complexity is calculated using a set of rules that assign points to co
 
 <a id="4.1"></a>
 ## 4.1 Facts & Falacies 
+The following is a summary of 10 Fallacies found in [Chapter 5\. About Management \| Facts and Fallacies of Software Engineering](https://learning.oreilly.com/library/view/facts-and-fallacies/0321117425/ch07.html) 
 
-TODO!!!
+### List of Fallacies
+**About Management**  
+
+1. You can’t manage what you can’t measure.  
+2. You can manage quality into a software product.  
+3. Programming can and should be egoless.  
+4. Tools and techniques: one size fits all.  
+5. Software needs more methodologies.  
+6. To estimate cost and schedule, first estimate lines of code.
+
+Here is a one-sentence summary of the first 6 Fallacies:
+
+> Many popular software management ideas sound sensible but become misleading when treated as universal truths; effective software management requires judgment, technical understanding, adaptation to context, and respect for the human side of software development. 
+
+These ideas connect strongly to Brooks' *No Silver Bullet*: both authors argue that software development is fundamentally a people-and-complexity problem, not one that can be solved by a single metric, methodology, or management technique. 
+
+**About the Life Cyle**  
+
+7. Random test input is a good way to optimize testing.  
+8. “Given enough eyeballs, all bugs are shallow.”  
+9. The way to predict future maintenance costs and to make product replacement decisions is to look at past cost data.
+
+A concise takeaway of Chapter 6:
+
+> Software life-cycle activities such as testing, reviews, and maintenance are more complicated than popular slogans suggest. Effective software engineering depends on informed judgment and evidence-based practices rather than appealing but unsupported rules of thumb.
+
+This chapter connects well with Brooks' *No Silver Bullet*: both emphasize that software engineering is inherently complex, and simple, universal solutions rarely work.
+
+**About Education**
+
+10. You teach people how to program by showing them how to *write* programs.
+
+> Great programmers are not just good code writers; they are also expert code **readers**. Learning to **understand** existing software may be as important as learning to create new software. 
+
+
+### Chapter 5: About Management
+
+The chapter presents a series of common management beliefs that Glass argues are either false, oversimplified, or misapplied.
+
+#### Fallacy 1: "You can't manage what you can't measure."
+
+Glass agrees that metrics are useful, but argues the saying is false. Managers routinely manage activities such as software design, innovation, and research where meaningful measurements are difficult or impossible. Metrics should inform management, not define it.
+
+**Key lesson:** Measurements help, but management requires judgment, experience, and qualitative assessment.
+
+#### Fallacy 2: "You can manage quality into a software product."
+
+Glass argues that quality is primarily a **technical responsibility**, not a managerial one. Managers can create a culture that values quality, hire capable people, and remove obstacles, but actual product quality comes from technical practices and technical competence. 
+
+**Key lesson:** Managers enable quality; engineers build it. 
+
+#### Fallacy 3: "Programming can and should be egoless."
+
+Glass critiques the famous idea of "egoless programming." While excessive ego can make developers resistant to feedback, completely removing ego is unrealistic and undesirable. Pride in one's work often motivates high performance.
+
+**Key lesson:** Teams need constructive collaboration, not the elimination of individual ownership and pride. 
+
+#### Fallacy 4: "One size fits all."
+
+Glass strongly rejects the idea that a single tool, methodology, process, or development approach works for every project. Project size, domain, criticality, and novelty all matter. Different kinds of projects need different approaches.
+
+**Key lesson:** Context matters more than universal solutions.
+
+#### Fallacy 5: "Software needs more methodologies."
+
+Glass observes that the software field continuously invents new methodologies, even though practitioners often modify existing ones or ignore them altogether. He questions whether the industry needs more methodologies or a better understanding of when and how to use the ones already available. 
+
+**Key lesson:** Adapting proven methods to fit a project's needs may be more valuable than creating new ones.
+
+#### Fallacy 6: "To estimate cost and schedule, first estimate lines of code."
+
+Glass argues that estimating lines of code (LOC) is often just as difficult as estimating cost and schedule directly. LOC varies dramatically across languages, programmers, and application domains, making it an unreliable foundation for project estimation.
+
+**Key lesson:** Software estimation remains difficult, and LOC is often a weak predictor of effort.
+
+
+### Chapter 6: About the Life Cycle
+
+This chapter presents several software engineering practices that are commonly believed to be effective, but which Glass argues are oversimplified, unsupported, or outright wrong.
+
+#### Fallacy 7: Random Test Input Is a Good Way to Optimize Testing
+
+Randomly generating test cases can simulate real-world usage and provide reliability statistics. However, it often misses important exception cases, ignores known high-risk areas, and makes systematic regression testing difficult. 
+
+**Key lesson:** Effective testing should be guided by requirements, structure, and risks, not just randomness.
+
+#### Fallacy 8: “Given Enough Eyeballs, All Bugs Are Shallow”
+
+This famous open-source slogan claims that enough reviewers will eventually find all defects. Glass argues that there is little empirical evidence supporting this claim and that inspection research shows diminishing returns as more reviewers are added.
+
+**Key lesson:** More reviewers can help, but there is no guarantee that simply increasing the number of people looking at code will find all important defects.
+
+#### Fallacy 9: Past Maintenance Costs Predict Future Maintenance Costs
+
+Glass argues that software maintenance does not follow a simple, predictable path. Maintenance is dominated by enhancements rather than bug fixes, and changing user needs, aging architectures, and shifting business priorities make future costs difficult to forecast from historical data. 
+
+He also points out that replacing old software is often far harder than organizations expect because requirements are poorly documented and embedded in years of accumulated behavior. 
+
+**Key lesson:** Historical maintenance data alone is a poor basis for predicting future maintenance effort or deciding when to replace a system. 
+
+### Chapter 7: About Education 
+
+This chapter contains a single educational fallacy that Glass believes has significantly shaped the way programming is taught.
+
+#### Fallacy 10: You Teach People How to Program by Showing Them How to Write Programs
+
+Glass argues that software education has the process backward. In most programming courses, students learn a language and immediately begin writing programs. By contrast, when people learn natural languages, they spend considerable time **reading** before they are expected to write. 
+
+He suggests that programmers should similarly spend time studying existing programs before being asked to create their own. Reading code helps students learn:
+
+* Program structure  
+* Design techniques  
+* Coding style  
+* Common mistakes  
+* How experienced developers solve problems 
+
+Why Isn't Code Reading Taught? Glass identifies several reasons:
+
+* It is difficult to agree on examples of truly "great" code.  
+* There are very few textbooks focused on teaching code reading.   
+* Computing curricula have historically emphasized program *construction* rather than program *comprehension*.   
+* Reading code is often associated with maintenance work, which has traditionally been undervalued. 
+
+Glass cites several respected software thinkers who argue that code reading is an essential skill:
+
+* Harlan Mills advocated "teaching maintenance first" because mature disciplines teach reading before writing.   
+* Researchers have argued for decades that program comprehension deserves a much larger role in software education.   
+* Bill Gates is quoted as saying that one of the best ways to become a programmer is to study great programs written by others.
 
 <a id="4.2"></a>
-## 4.2 Airport 
+## Facts and Fallacies of Software Engineering
+Robert L. Glass's 55 Facts
+The book organizes its facts into four major categories: **Management**, **Life Cycle**, **Quality**, and **Research**. The list below is based on the book's table of contents and chapter organization. [[searchwork...anford.edu]](https://searchworks.stanford.edu/selections/13755519), [[cs.tau.ac.il]](https://www.cs.tau.ac.il/~tyshbe/FactsAndFallaciesOfSoftwareEngineering.htm), [[oreilly.com]](https://www.oreilly.com/library/view/facts-and-fallacies/0321117425/bk01-toc.html)
 
-TODO!!!
+### 1. About Management
+#### People
+1. The most important factor in software work is the quality of the programmers.
+
+2. The best programmers are up to 28 times better than the worst programmers.
+
+3. Adding people to a late project makes it later.
+
+4. The working environment has a profound impact on productivity and quality.
+#### Tools and Techniques
+1. Hype (about tools and techniques) is the plague on the house of software.
+
+2. New tools and techniques cause an initial loss of productivity and quality.
+
+3. Software developers talk a lot about tools, but seldom use them.
+#### Estimation
+1. One of the two most common causes of runaway projects is poor estimation.
+
+2. Software estimation usually occurs at the wrong time.
+
+3. Software estimation is usually done by the wrong people.
+
+4. Software estimates are rarely corrected as the project proceeds.
+
+5. It is not surprising that software estimates are bad, but we live and die by them anyway.
+
+6. There is a disconnect between software management and their programmers.
+
+7. The answer to a feasibility study is almost always "yes."
+#### Reuse
+1. Reuse-in-the-small is a well-solved problem.
+
+2. Reuse-in-the-large remains a mostly unsolved problem.
+
+3. Reuse-in-the-large works best for families of related systems.
+
+4. Reusable components are three times as hard to build, and should be tried out in three settings.
+
+5. Modification of reused code is particularly error-prone.
+
+6. Design pattern reuse is one solution to the problems of code reuse.
+#### Complexity
+1. For every 25% increase in problem complexity, there is a 100% increase in solution complexity.
+
+2. Eighty percent of software work is intellectual. A fair amount is creative. Little of it is clerical.
+
+### 2. About the Life Cycle
+#### Requirements
+1. One of the two most common causes of runaway projects is unstable requirements.
+
+2. Requirements errors are the most expensive to fix during production.
+
+3. Missing requirements are the hardest requirements errors to correct.
+#### Design
+1. Explicit requirements "explode" as implicit (design) requirements evolve.
+
+2. There is seldom one best design solution to a software problem.
+
+3. Design is a complex, iterative process. Initial solutions are usually wrong and certainly not optimal.
+#### Coding
+1. Designer primitives rarely match programmer primitives.
+
+2. COBOL is a very bad language, but all the others (for business applications) are worse.
+#### Error Removal and Testing
+1. Error removal is the most time-consuming phase of the life cycle.
+
+2. Software is usually tested at best at the 55% to 60% level.
+
+3. One hundred percent testing is impossible.
+
+4. Test tools are essential, but many are rarely used.
+
+5. Test automation is helpful, but not a complete solution.
+
+6. Reviews, walkthroughs, and inspections complement testing.
+#### Reviews and Inspections
+1. Rigorous inspections can remove up to 90% of defects.
+
+2. Rigorous inspections should not replace testing.
+#### Maintenance
+1. Maintenance typically consumes most software effort.
+
+2. Preventive maintenance is usually neglected.
+
+3. Perfective maintenance dominates corrective maintenance.
+
+4. Enhancements represent roughly 60% of maintenance.
+
+5. Maintenance is a solution, not a problem.
+
+6. Maintenance activities often improve software value.
+
+7. Better methods lead to more maintenance, not less.
+
+### 3. About Quality
+#### General Quality
+1. Quality is customer value, not merely conformance to specifications.
+
+2. Quality is not the same thing as user satisfaction, requirements compliance, schedule success, or reliability.
+#### Reliability
+1. There are errors that most programmers tend to make.
+
+2. Errors tend to cluster.
+#### Efficiency
+1. Efficiency is important, but often overemphasized.
+#### Defects and Process
+1. Defect prevention is more effective than defect removal.
+
+2. Measuring quality is difficult, but necessary.
+
+### 4. About Research
+1. Most software engineering research has little immediate impact on practice.
+
+2. Practitioners and researchers often live in different worlds.
+
+3. Software engineering needs stronger ties between research and practice.
+
+### Quick Summary
+
+
+| Category | Facts |
+| --- | --- |
+| About Management | 22 |
+| About the Life Cycle | 23 |
+| About Quality | 7 |
+| About Research | 3 |
+| **Total** | **55** |
+**Note for students:** Many of these facts directly inspired well-known software engineering principles such as Brooks's Law, evidence-based estimation, code inspections, requirements engineering practices, software maintenance theory, and the emphasis on people and communication as primary determinants of project success. The book's central argument is that software engineering repeatedly forgets lessons that have already been learned.
+
+
+<a id="4.3"></a>
+## 4.3 Laws of Software Engineering
+All of these come from [Laws of Software Engineering](https://lawsofsoftwareengineering.com/)  
+
+### 1. Architecture Laws
+1. **Conway's Law** - Organizations design systems that mirror their communication structure.
+
+2. **Hyrum's Law** - With enough API users, every observable behavior will eventually be depended upon by someone.
+
+3. **Gall's Law** - A complex system that works usually evolves from a simple system that worked.
+
+4. **Law of Leaky Abstractions** - All non-trivial abstractions leak details of the underlying implementation.
+
+5. **Tesler's Law (Conservation of Complexity)** - Complexity cannot be eliminated, only shifted.
+
+6. **CAP Theorem** - Distributed systems can guarantee only two of consistency, availability, and partition tolerance at the same time.
+
+7. **Second-System Effect** - Successful first systems are often followed by overengineered replacements.
+
+8. **Fallacies of Distributed Computing** - Designers often make incorrect assumptions about networks and distributed environments.
+
+9. **Law of Unintended Consequences** - Changes to complex systems often have unexpected side effects.
+
+10. **Zawinski's Law** - Programs tend to grow in features until they become unnecessarily complex.
+
+### 2. Team and Organization Laws
+1. **Brooks's Law** - Adding people to a late project makes it later.
+
+2. **Dunbar's Number** - People can maintain only a limited number of stable relationships.
+
+3. **Ringelmann Effect** - Individual productivity decreases as team size increases.
+
+4. **Price's Law** - The square root of the participants often performs roughly half the work.
+
+5. **Putt's Law** - Technical experts and managers often possess different strengths and perspectives.
+
+6. **Peter Principle** - People are promoted until they reach a position where they are no longer competent.
+
+7. **Bus Factor** - The number of people whose loss would seriously threaten a project.
+
+8. **Dilbert Principle** - Organizations may move ineffective employees into management positions.
+
+### 3. Planning and Project Management Laws
+1. **YAGNI (You Aren't Gonna Need It)** - Do not build functionality until it is actually needed.
+
+2. **Premature Optimization (Knuth's Optimization Principle)** - Premature optimization is the root of many software problems.
+
+3. **Parkinson's Law** - Work expands to fill the time available.
+
+4. **Ninety-Ninety Rule** - The final stages of development often take much longer than expected.
+
+5. **Hofstadter's Law** - Projects always take longer than anticipated, even when this law is considered.
+
+6. **Goodhart's Law** - When a metric becomes a target, it stops being a useful metric.
+
+7. **Gilb's Law** - Measuring something imperfectly is usually better than not measuring it at all.
+
+### 4. Quality and Maintenance Laws
+1. **Boy Scout Rule** - Leave the code better than you found it.
+
+2. **Murphy's Law / Sod's Law** - Anything that can go wrong eventually will.
+
+3. **Postel's Law** - Be conservative in what you send and liberal in what you accept.
+
+4. **Broken Windows Theory** - Unfixed defects encourage more defects.
+
+5. **Technical Debt** - Poor design and shortcuts create future development costs.
+
+6. **Linus's Law** - Given enough reviewers, bugs become easier to find.
+
+7. **Kernighan's Law** - Debugging is harder than writing code.
+
+8. **Testing Pyramid** - Favor many unit tests, fewer integration tests, and even fewer UI tests.
+
+9. **Pesticide Paradox** - Repeating the same tests reduces their effectiveness.
+
+10. **Lehman's Laws of Software Evolution** - Software systems must continually evolve or become less useful.
+
+11. **Sturgeon's Law** - Ninety percent of everything is low quality.
+
+### 5. Scalability and Performance Laws
+1. **Amdahl's Law** - Parallelization is limited by the portion of work that cannot be parallelized.
+
+2. **Gustafson's Law** - Larger problems can produce greater gains from parallel processing.
+
+3. **Metcalfe's Law** - The value of a network grows roughly with the square of its users.
+
+### 6. Design Principles and Laws
+1. **DRY (Don't Repeat Yourself)** - Every piece of knowledge should have a single authoritative representation.
+
+2. **KISS (Keep It Simple, Stupid)** - Favor simple solutions over complex ones.
+
+3. **SOLID Principles** - Five principles for creating maintainable and extensible software.
+
+4. **Law of Demeter** - Objects should communicate only with close collaborators.
+
+5. **Principle of Least Astonishment** - Software should behave as users and developers reasonably expect.
+
+### 7. Decision-Making and Thinking Models
+1. **Dunning-Kruger Effect** - Limited knowledge can lead to excessive confidence.
+
+2. **Hanlon's Razor** - Do not assume malice when carelessness is a sufficient explanation.
+
+3. **Occam's Razor** - Prefer the simplest explanation consistent with the evidence.
+
+4. **Sunk Cost Fallacy** - Past investment should not justify continuing a poor decision.
+
+5. **The Map Is Not the Territory** - Models and representations are not reality itself.
+
+6. **Confirmation Bias** - People tend to seek evidence that confirms existing beliefs.
+
+7. **The Hype Cycle & Amara's Law** - New technologies are often overestimated in the short term and underestimated in the long term.
+
+8. **Lindy Effect** - Technologies that have lasted a long time are likely to continue lasting.
+
+9. **First Principles Thinking** - Solve problems by reasoning from fundamental truths.
+
+10. **Inversion** - Think about how to cause failure, then avoid those conditions.
+
+11. **Pareto Principle (80/20 Rule)** - A small number of causes often produce most outcomes.
+
+12. **Cunningham's Law** - Posting a wrong answer often gets a correct answer faster than asking a question.
+
+### Quick Summary by Category
+
+| Category | Count |
+| --- | --- |
+| Architecture | 10 |
+| Teams & Organizations | 8 |
+| Planning & Project Management | 7 |
+| Quality & Maintenance | 11 |
+| Scalability & Performance | 3 |
+| Design Principles | 5 |
+| Decision-Making & Thinking | 12 |
+| **Total** | **56** |
 
