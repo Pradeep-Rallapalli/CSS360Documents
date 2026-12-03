@@ -128,12 +128,14 @@ That shifts emphasis from implementation details toward understanding and owners
 Some tasks are now *less* central, though *not unimportant*:  catching simple syntax errors, detecting obvious bugs, enforcing formatting conventions, checking naming consistency, verifying style-guide compliance, detecting missing null checks and boilerplate guard clauses. This is because AI tools, linters, static analyzers, and automated tests are increasingly effective at those tasks.
 
 The following becomes even **more** important:  
-1. **Ensure understanding an ownership**: A developer should never approve code that they cannot explain. In the past it was generally safe to assume that the developer wrote the code and therefore understands it. No longer!! AI can generate correct-looking solutions that developers accept without comprehension. That creates **understanding debt**.  
+1. **Ensure understanding and ownership**: A developer should never approve code that they cannot explain. In the past it was generally safe to assume that the developer wrote the code and therefore understands it. No longer!! AI can generate correct-looking solutions that developers accept without comprehension. That creates **understanding debt**.  
 2. **Protect architectural integrity**: AI often produces locally reasonable code while missing broader architectural concerns.  
 3. **Preserve simplicity**: AI tends to over-engineer.  
 4. **Protect maintainability**: AI's code can be technically correct while increasing future maintenance costs. Reviewers should evaluate: readability, clarity, discoverability, consistency with existing patterns, ease of debugging. 
 5. **Ensure security**: AI occasionally introduces insecure approaches that appear legitimate.
 6. **Ensure effective tests**: The focus shifts from, "*Are there tests?*" to *"Do these tests effectively demonstrate that the AI-generated solution is actually correct?"*  AI can generate large volumes of tests that merely exercise code without validating behavior.
+
+> **Recall**: _Understanding Debt_ is the accumulated gap between what developers need to understand about a system to make sound decisions and what they actually understand. This results in slower development, increased risk, and poorer decisions.
 
 For an AI-assisted world, the center of gravity moves:
 |from|to|
