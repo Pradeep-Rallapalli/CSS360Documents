@@ -7,7 +7,7 @@ Each team member will contribute to the analysis of the Discord Bot. The goal is
 * TEAM:  
    - Complete a Security Analysis using STRIDE  
    - Create and draw a Threat Tree  
-   - Create a v2.0 Tag in GitHub     
+   - Create a v2.0 Tag with Release Notes in GitHub     
 * INDIVIDUAL:
    - Compute Complexity Analysis on your own personal code.      
    - Write Unit Tests (or have AI write Tests) if you haven't already.  
