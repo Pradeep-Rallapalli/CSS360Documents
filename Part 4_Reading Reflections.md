@@ -1,7 +1,15 @@
 # Period 4: Reading Reflections
 
 ## Summary
-This section's overall the... blah 
+This section explores two areas:  
+1) Testing, Code Reviews, and Analysis: stuff that is done after the code is written.  
+   - It covers essential testing concepts including the distinction between verification and validation, bug classification, and various testing methodologies (white box, black box, and gray box testing).  
+   - It emphasizes the pivotal role of code reviews—which extend beyond bug detection to encompassing knowledge sharing, understanding of technical decisions, and long-term maintainability—and highlights how code review practices must evolve in an AI-assisted development environment to focus more on decision evaluation and architectural integrity. 
+   - It introduces the foundational concepts of cyclomatic and cognitive complexity as tools for understanding code comprehensibility and testability, provides practical guidance on effective code review communication 
+2) A review of foundational insights into Software Engineering  
+   - Reviews the classic "55 Facts and Fallacies of Software Engineering"  
+   - Reviews "Laws of Software Engineering"
+   - Collectively, these offer timeless insights into project management, the software development lifecycle, quality assurance, and the importance of people, processes, and pragmatism in software engineering.
 
 ### Slide Decks
 
