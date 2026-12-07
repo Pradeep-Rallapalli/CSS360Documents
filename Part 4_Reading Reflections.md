@@ -407,6 +407,7 @@ The book by Robert L. Glass organizes 55 facts into four major categories: **Man
 
 ### 1. About Management
 #### People
+
 1. The most important factor in software work is the quality of the programmers.
 
 2. The best programmers are up to 28 times better than the worst programmers.
@@ -415,112 +416,127 @@ The book by Robert L. Glass organizes 55 facts into four major categories: **Man
 
 4. The working environment has a profound impact on productivity and quality.
 #### Tools and Techniques
-1. Hype (about tools and techniques) is the plague on the house of software.
 
-2. New tools and techniques cause an initial loss of productivity and quality.
+5. Hype (about tools and techniques) is the plague on the house of software.
 
-3. Software developers talk a lot about tools, but seldom use them.
+6. New tools and techniques cause an initial loss of productivity and quality.
+
+7. Software developers talk a lot about tools, but seldom use them.
 #### Estimation
-1. One of the two most common causes of runaway projects is poor estimation.
 
-2. Software estimation usually occurs at the wrong time.
+8. One of the two most common causes of runaway projects is poor estimation.
 
-3. Software estimation is usually done by the wrong people.
+9. Software estimation usually occurs at the wrong time.
 
-4. Software estimates are rarely corrected as the project proceeds.
+10. Software estimation is usually done by the wrong people.
 
-5. It is not surprising that software estimates are bad, but we live and die by them anyway.
+11. Software estimates are rarely corrected as the project proceeds.
 
-6. There is a disconnect between software management and their programmers.
+12. It is not surprising that software estimates are bad, but we live and die by them anyway.
 
-7. The answer to a feasibility study is almost always "yes."
+13. There is a disconnect between software management and their programmers.
+
+14. The answer to a feasibility study is almost always "yes."
 #### Reuse
-1. Reuse-in-the-small is a well-solved problem.
 
-2. Reuse-in-the-large remains a mostly unsolved problem.
+15. Reuse-in-the-small is a well-solved problem.
 
-3. Reuse-in-the-large works best for families of related systems.
+16. Reuse-in-the-large remains a mostly unsolved problem.
 
-4. Reusable components are three times as hard to build, and should be tried out in three settings.
+17. Reuse-in-the-large works best for families of related systems.
 
-5. Modification of reused code is particularly error-prone.
+18. Reusable components are three times as hard to build, and should be tried out in three settings.
 
-6. Design pattern reuse is one solution to the problems of code reuse.
+19. Modification of reused code is particularly error-prone.
+
+20. Design pattern reuse is one solution to the problems of code reuse.
 #### Complexity
-1. For every 25% increase in problem complexity, there is a 100% increase in solution complexity.
 
-2. Eighty percent of software work is intellectual. A fair amount is creative. Little of it is clerical.
+21. For every 25% increase in problem complexity, there is a 100% increase in solution complexity.
+
+22. Eighty percent of software work is intellectual. A fair amount is creative. Little of it is clerical.
 
 ### 2. About the Life Cycle
 #### Requirements
-1. One of the two most common causes of runaway projects is unstable requirements.
 
-2. Requirements errors are the most expensive to fix during production.
+23. One of the two most common causes of runaway projects is unstable requirements.
 
-3. Missing requirements are the hardest requirements errors to correct.
+24. Requirements errors are the most expensive to fix during production.
+
+25. Missing requirements are the hardest requirements errors to correct.
 #### Design
-1. Explicit requirements "explode" as implicit (design) requirements evolve.
 
-2. There is seldom one best design solution to a software problem.
+26. Explicit requirements "explode" as implicit (design) requirements evolve.
 
-3. Design is a complex, iterative process. Initial solutions are usually wrong and certainly not optimal.
+27. There is seldom one best design solution to a software problem.
+
+28. Design is a complex, iterative process. Initial solutions are usually wrong and certainly not optimal.
 #### Coding
-1. Designer primitives rarely match programmer primitives.
 
-2. COBOL is a very bad language, but all the others (for business applications) are worse.
+29. Designer primitives rarely match programmer primitives.
+
+30. COBOL is a very bad language, but all the others (for business applications) are worse.
 #### Error Removal and Testing
-1. Error removal is the most time-consuming phase of the life cycle.
 
-2. Software is usually tested at best at the 55% to 60% level.
+31. Error removal is the most time-consuming phase of the life cycle.
 
-3. One hundred percent testing is impossible.
+32. Software is usually tested at best at the 55% to 60% level.
 
-4. Test tools are essential, but many are rarely used.
+33. One hundred percent testing is impossible.
 
-5. Test automation is helpful, but not a complete solution.
+34. Test tools are essential, but many are rarely used.
 
-6. Reviews, walkthroughs, and inspections complement testing.
+35. Test automation is helpful, but not a complete solution.
+
+36. Reviews, walkthroughs, and inspections complement testing.
 #### Reviews and Inspections
-1. Rigorous inspections can remove up to 90% of defects.
 
-2. Rigorous inspections should not replace testing.
+37. Rigorous inspections can remove up to 90% of defects.
+
+38. Rigorous inspections should not replace testing.
 #### Maintenance
-1. Maintenance typically consumes most software effort.
 
-2. Preventive maintenance is usually neglected.
+39. Maintenance typically consumes most software effort.
 
-3. Perfective maintenance dominates corrective maintenance.
+40. Preventive maintenance is usually neglected.
 
-4. Enhancements represent roughly 60% of maintenance.
+41. Perfective maintenance dominates corrective maintenance.
 
-5. Maintenance is a solution, not a problem.
+42. Enhancements represent roughly 60% of maintenance.
 
-6. Maintenance activities often improve software value.
+43. Maintenance is a solution, not a problem.
 
-7. Better methods lead to more maintenance, not less.
+44. Maintenance activities often improve software value.
+
+45. Better methods lead to more maintenance, not less.
 
 ### 3. About Quality
 #### General Quality
-1. Quality is customer value, not merely conformance to specifications.
 
-2. Quality is not the same thing as user satisfaction, requirements compliance, schedule success, or reliability.
+46. Quality is customer value, not merely conformance to specifications.
+
+47. Quality is not the same thing as user satisfaction, requirements compliance, schedule success, or reliability.
 #### Reliability
-1. There are errors that most programmers tend to make.
 
-2. Errors tend to cluster.
+48. There are errors that most programmers tend to make.
+
+49. Errors tend to cluster.
 #### Efficiency
-1. Efficiency is important, but often overemphasized.
-#### Defects and Process
-1. Defect prevention is more effective than defect removal.
 
-2. Measuring quality is difficult, but necessary.
+50. Efficiency is important, but often overemphasized.
+#### Defects and Process
+
+51. Defect prevention is more effective than defect removal.
+
+52. Measuring quality is difficult, but necessary.
 
 ### 4. About Research
-1. Most software engineering research has little immediate impact on practice.
 
-2. Practitioners and researchers often live in different worlds.
+53. Most software engineering research has little immediate impact on practice.
 
-3. Software engineering needs stronger ties between research and practice.
+54. Practitioners and researchers often live in different worlds.
+
+55. Software engineering needs stronger ties between research and practice.
 
 ### Quick Summary
 
@@ -540,6 +556,7 @@ The book by Robert L. Glass organizes 55 facts into four major categories: **Man
 All of these come from [Laws of Software Engineering](https://lawsofsoftwareengineering.com/)  
 
 ### 1. Architecture Laws
+
 1. **Conway's Law** - Organizations design systems that mirror their communication structure.
 
 2. **Hyrum's Law** - With enough API users, every observable behavior will eventually be depended upon by someone.
@@ -561,102 +578,108 @@ All of these come from [Laws of Software Engineering](https://lawsofsoftwareengi
 10. **Zawinski's Law** - Programs tend to grow in features until they become unnecessarily complex.
 
 ### 2. Team and Organization Laws
-1. **Brooks's Law** - Adding people to a late project makes it later.
 
-2. **Dunbar's Number** - People can maintain only a limited number of stable relationships.
+11. **Brooks's Law** - Adding people to a late project makes it later.
 
-3. **Ringelmann Effect** - Individual productivity decreases as team size increases.
+12. **Dunbar's Number** - People can maintain only a limited number of stable relationships.
 
-4. **Price's Law** - The square root of the participants often performs roughly half the work.
+13. **Ringelmann Effect** - Individual productivity decreases as team size increases.
 
-5. **Putt's Law** - Technical experts and managers often possess different strengths and perspectives.
+14. **Price's Law** - The square root of the participants often performs roughly half the work.
 
-6. **Peter Principle** - People are promoted until they reach a position where they are no longer competent.
+15. **Putt's Law** - Technical experts and managers often possess different strengths and perspectives.
 
-7. **Bus Factor** - The number of people whose loss would seriously threaten a project.
+16. **Peter Principle** - People are promoted until they reach a position where they are no longer competent.
 
-8. **Dilbert Principle** - Organizations may move ineffective employees into management positions.
+17. **Bus Factor** - The number of people whose loss would seriously threaten a project.
+
+18. **Dilbert Principle** - Organizations may move ineffective employees into management positions.
 
 ### 3. Planning and Project Management Laws
-1. **YAGNI (You Aren't Gonna Need It)** - Do not build functionality until it is actually needed.
 
-2. **Premature Optimization (Knuth's Optimization Principle)** - Premature optimization is the root of many software problems.
+19. **YAGNI (You Aren't Gonna Need It)** - Do not build functionality until it is actually needed.
 
-3. **Parkinson's Law** - Work expands to fill the time available.
+20. **Premature Optimization (Knuth's Optimization Principle)** - Premature optimization is the root of many software problems.
 
-4. **Ninety-Ninety Rule** - The final stages of development often take much longer than expected.
+21. **Parkinson's Law** - Work expands to fill the time available.
 
-5. **Hofstadter's Law** - Projects always take longer than anticipated, even when this law is considered.
+22. **Ninety-Ninety Rule** - The final stages of development often take much longer than expected.
 
-6. **Goodhart's Law** - When a metric becomes a target, it stops being a useful metric.
+23. **Hofstadter's Law** - Projects always take longer than anticipated, even when this law is considered.
 
-7. **Gilb's Law** - Measuring something imperfectly is usually better than not measuring it at all.
+24. **Goodhart's Law** - When a metric becomes a target, it stops being a useful metric.
+
+25. **Gilb's Law** - Measuring something imperfectly is usually better than not measuring it at all.
 
 ### 4. Quality and Maintenance Laws
-1. **Boy Scout Rule** - Leave the code better than you found it.
 
-2. **Murphy's Law / Sod's Law** - Anything that can go wrong eventually will.
+26. **Boy Scout Rule** - Leave the code better than you found it.
 
-3. **Postel's Law** - Be conservative in what you send and liberal in what you accept.
+27. **Murphy's Law / Sod's Law** - Anything that can go wrong eventually will.
 
-4. **Broken Windows Theory** - Unfixed defects encourage more defects.
+28. **Postel's Law** - Be conservative in what you send and liberal in what you accept.
 
-5. **Technical Debt** - Poor design and shortcuts create future development costs.
+29. **Broken Windows Theory** - Unfixed defects encourage more defects.
 
-6. **Linus's Law** - Given enough reviewers, bugs become easier to find.
+30. **Technical Debt** - Poor design and shortcuts create future development costs.
 
-7. **Kernighan's Law** - Debugging is harder than writing code.
+31. **Linus's Law** - Given enough reviewers, bugs become easier to find.
 
-8. **Testing Pyramid** - Favor many unit tests, fewer integration tests, and even fewer UI tests.
+32. **Kernighan's Law** - Debugging is harder than writing code.
 
-9. **Pesticide Paradox** - Repeating the same tests reduces their effectiveness.
+33. **Testing Pyramid** - Favor many unit tests, fewer integration tests, and even fewer UI tests.
 
-10. **Lehman's Laws of Software Evolution** - Software systems must continually evolve or become less useful.
+34. **Pesticide Paradox** - Repeating the same tests reduces their effectiveness.
 
-11. **Sturgeon's Law** - Ninety percent of everything is low quality.
+35. **Lehman's Laws of Software Evolution** - Software systems must continually evolve or become less useful.
+
+36. **Sturgeon's Law** - Ninety percent of everything is low quality.
 
 ### 5. Scalability and Performance Laws
-1. **Amdahl's Law** - Parallelization is limited by the portion of work that cannot be parallelized.
 
-2. **Gustafson's Law** - Larger problems can produce greater gains from parallel processing.
+37. **Amdahl's Law** - Parallelization is limited by the portion of work that cannot be parallelized.
 
-3. **Metcalfe's Law** - The value of a network grows roughly with the square of its users.
+38. **Gustafson's Law** - Larger problems can produce greater gains from parallel processing.
+
+39. **Metcalfe's Law** - The value of a network grows roughly with the square of its users.
 
 ### 6. Design Principles and Laws
-1. **DRY (Don't Repeat Yourself)** - Every piece of knowledge should have a single authoritative representation.
 
-2. **KISS (Keep It Simple, Stupid)** - Favor simple solutions over complex ones.
+40. **DRY (Don't Repeat Yourself)** - Every piece of knowledge should have a single authoritative representation.
 
-3. **SOLID Principles** - Five principles for creating maintainable and extensible software.
+41. **KISS (Keep It Simple, Stupid)** - Favor simple solutions over complex ones.
 
-4. **Law of Demeter** - Objects should communicate only with close collaborators.
+42. **SOLID Principles** - Five principles for creating maintainable and extensible software.
 
-5. **Principle of Least Astonishment** - Software should behave as users and developers reasonably expect.
+43. **Law of Demeter** - Objects should communicate only with close collaborators.
+
+44. **Principle of Least Astonishment** - Software should behave as users and developers reasonably expect.
 
 ### 7. Decision-Making and Thinking Models
-1. **Dunning-Kruger Effect** - Limited knowledge can lead to excessive confidence.
 
-2. **Hanlon's Razor** - Do not assume malice when carelessness is a sufficient explanation.
+45. **Dunning-Kruger Effect** - Limited knowledge can lead to excessive confidence.
 
-3. **Occam's Razor** - Prefer the simplest explanation consistent with the evidence.
+46. **Hanlon's Razor** - Do not assume malice when carelessness is a sufficient explanation.
 
-4. **Sunk Cost Fallacy** - Past investment should not justify continuing a poor decision.
+47. **Occam's Razor** - Prefer the simplest explanation consistent with the evidence.
 
-5. **The Map Is Not the Territory** - Models and representations are not reality itself.
+48. **Sunk Cost Fallacy** - Past investment should not justify continuing a poor decision.
 
-6. **Confirmation Bias** - People tend to seek evidence that confirms existing beliefs.
+49. **The Map Is Not the Territory** - Models and representations are not reality itself.
 
-7. **The Hype Cycle & Amara's Law** - New technologies are often overestimated in the short term and underestimated in the long term.
+50. **Confirmation Bias** - People tend to seek evidence that confirms existing beliefs.
 
-8. **Lindy Effect** - Technologies that have lasted a long time are likely to continue lasting.
+51. **The Hype Cycle & Amara's Law** - New technologies are often overestimated in the short term and underestimated in the long term.
 
-9. **First Principles Thinking** - Solve problems by reasoning from fundamental truths.
+52. **Lindy Effect** - Technologies that have lasted a long time are likely to continue lasting.
 
-10. **Inversion** - Think about how to cause failure, then avoid those conditions.
+53. **First Principles Thinking** - Solve problems by reasoning from fundamental truths.
 
-11. **Pareto Principle (80/20 Rule)** - A small number of causes often produce most outcomes.
+54. **Inversion** - Think about how to cause failure, then avoid those conditions.
 
-12. **Cunningham's Law** - Posting a wrong answer often gets a correct answer faster than asking a question.
+55. **Pareto Principle (80/20 Rule)** - A small number of causes often produce most outcomes.
+
+56. **Cunningham's Law** - Posting a wrong answer often gets a correct answer faster than asking a question.
 
 ### Quick Summary by Category
 
