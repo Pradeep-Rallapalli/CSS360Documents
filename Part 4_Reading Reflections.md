@@ -694,3 +694,24 @@ All of these come from [Laws of Software Engineering](https://lawsofsoftwareengi
 | Decision-Making & Thinking | 12 |
 | **Total** | **56** |
 
+## Stride's Quotes
+These may or may not exist elsewhere. I'm not saying that I was the originator, but I don't ever recall hearing anyone else saying these things before I said them.   
+
+1. As soon as you stop trying to get better, that's when you get worse.  (Similar to [Pat Riley's](https://en.wikipedia.org/wiki/Pat_Riley) "Anytime you stop striving to get better, you're bound to get worse.")  
+2. It's about the relationships: building, stressing, repairing.    
+3. If you want to know your values, look at the decisions you've made.  
+4. Articulation *is* thinking.  
+5. Complexity is impressive, simplicity is genius. (Similiar to Leonardo da Vinci's "Simplicity is the ultimate sophistication")     
+6. To inspire creativity, experience boredom.  
+7. Corey's Paradox - The more efficiently you produce, the busier you become.
+8. Be on a team where the manager values you.
+9. The perceived importance of a job grows to match how valued it feels by the workers who perform it.  
+10. The true importance of a job is learned by the pain felt when it goes undone.  
+
+### Stride's Favorites
+* "Life isn't about waiting for the storm to pass. It's about learning how to dance in the rain."  - Vivian Greene  
+* "Life is like a grindstone; whether it grinds you down or polishes you up depends on what you're made of."  - Jacob M. Braude  
+* "Hardships often prepare ordinary people for an extraordinary destiny."  - C.S. Lewis  
+* "Tend to the people, and they will tend to the business."  - John Maxwell  
+* "The key is not to prioritize what's on your schedule, but to schedule your priorities."  - Stephen R. Covey
+* "Never get so busy making a living that you forget to make a life."  - Dolly Parton
