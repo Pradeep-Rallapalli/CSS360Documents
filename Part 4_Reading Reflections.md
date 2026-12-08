@@ -15,7 +15,7 @@ This section explores two areas:
 
 * <a href="#3.7">3.7 Testing and Analysis</a> 
 * <a href="#3.8">3.8 Code Reviews & Complexity</a>  
-* <a href="#4.1">4.1 Falacies of Software Engineering</a>
+* <a href="#4.1">4.1 Fallacies of Software Engineering</a>
 * <a href="#4.2">4.2 Facts of Software Engineering</a>  
 * <a href="#4.3">4.3 Laws of Software Engineering</a> 
 
@@ -31,7 +31,7 @@ Optional:
 * [My favorite principle for code quality | Path-Sensitive](https://www.pathsensitive.com/2018/02/making-bugs-impossible-illustrating.html) 
 * [The 11 Aspects of Good Code | Path-Sensitive ](https://www.pathsensitive.com/2023/07/the-11-aspects-of-good-code.html) 
 
-#### 4.1 - 4.2 Facts & Falacies of Software Engineering
+#### 4.1 - 4.2 Facts & Fallacies of Software Engineering
 * [Revisiting The Facts and Fallacies of Software Engineering](https://blog.codinghorror.com/revisiting-the-facts-and-fallacies-of-software-engineering/) 
 * [Facts and Fallacies of Software Engineering (O'Reilly Book)](https://learning.oreilly.com/library/view/facts-and-fallacies/0321117425/)
  
@@ -54,7 +54,7 @@ For example, let's say that a player of an electronic board game says, "I know t
 
 It is a *validation* problem: the software may match its specification, but it is the wrong product for the user's real needs. A *verification* problem would be a game that fails to follow its own requirements, such as not giving an advantage when rolling doubles.
 
-**Consider the componentents of a Bug. What do priority and severity mean, and how are they different?**  
+**Consider the components of a Bug. What do priority and severity mean, and how are they different?**  
 Priority is the importance of fixing the bug, considering its reproducibility, how common it is, its impact, and so on. Severity is the impact on the user or business when the bug is hit, so a rare crash can have high severity but modest priority.
 
 **What do regression tests do, and when are they most important?**  
@@ -118,7 +118,7 @@ The table below helps draw out some principles and practices that dress both of 
 | **Use frameworks and libraries appropriately** | Identify misuse of APIs; ensure adherence to framework conventions; verify secure and maintainable usage patterns. |
 | **Follow standards and conventions** | Enforce coding standards; check naming conventions; verify documentation updates; require comments that explain *why* rather than *what*. |
 | **Keep reviews focused and effective** | Limit review size; prioritize logic and design before style; automate formatting and linting checks; use clear review guidelines. |
-| **Maintain code quality and simplicity** | Identify poor design; reduce unnecessary complexity; eliminate duplication; improve readability; challenge overengineering. |
+| **Maintain code quality and simplicity** | Identify poor design; reduce unnecessary complexity; eliminate duplication; improve readability; challenge over-engineering. |
 | **Ensure correctness, reliability and security** | Find bugs; verify behavior; check edge cases; validate error handling; follow Security Principles; review production impact; test changes when appropriate. |
 
 ### In the world of AI
@@ -223,9 +223,9 @@ In this section, we focus on the **voice** of the comments. Here w provide some 
 * **Possible rewrite:** "This review is challenging because it contains many unrelated changes. For future work, could we consider splitting large changes into smaller pull requests?" 
 
 
-### Cyclomatic \& Congitive Complexity 
+### Cyclomatic \& Cognitive Complexity 
 **Cyclomatic complexity**  
-Developed by Thomas McCabe in 1976 in his paper, ["A complexity measure"](https://ieeexplore.ieee.org/document/7725232), Cyclomatic Complexity is a software metric that measures the number of linearly independent paths through a method or function, giving an indication of its complexity. The metric is objective, avoiding subjective viewpoints, which makes the metric quite valuable. Some literature says that higher complexity indicates that the method is harder to understand and maintain, but there is another metric we can use for that--Cognitive Complexity. While hard-to-read code will likely have a high cycolomatic complexity, easy-to-read code may also have high cyclomatic complexity. A better use of the Cyclomatic Complexity metric is as **an indicator of how many tests the code needs**. 
+Developed by Thomas McCabe in 1976 in his paper, ["A complexity measure"](https://ieeexplore.ieee.org/document/7725232), Cyclomatic Complexity is a software metric that measures the number of linearly independent paths through a method or function, giving an indication of its complexity. The metric is objective, avoiding subjective viewpoints, which makes the metric quite valuable. Some literature says that higher complexity indicates that the method is harder to understand and maintain, but there is another metric we can use for that--Cognitive Complexity. While hard-to-read code will likely have a high cyclomatic complexity, easy-to-read code may also have high cyclomatic complexity. A better use of the Cyclomatic Complexity metric is as **an indicator of how many tests the code needs**. 
 
 **Cognitive Complexity** 
 Cognitive complexity is a metric that quantifies the mental effort developers need to understand and maintain code. Unlike traditional metrics like cyclomatic complexity, which count execution paths, cognitive complexity emphasizes human comprehension, accounting for factors such as control flow, nesting depth, and code readability. It captures both structural intricacies and the psychological load imposed on developers when reasoning about code.  
@@ -269,7 +269,7 @@ Cognitive Complexity is a software metric that estimates how difficult code is f
 Cognitive Complexity is calculated using a set of rules that assign points to control-flow structures such as if statements, loops, and exception handling blocks, with additional penalties for nesting. As a result, two methods can have the same Cyclomatic Complexity but different Cognitive Complexity scores if one is significantly harder to understand. Developers use Cognitive Complexity as an indicator of maintainability because code with lower cognitive complexity is generally easier to review, debug, test, and modify. While no metric can perfectly measure readability, Cognitive Complexity provides a useful way to identify methods that may benefit from simplification or refactoring.  
 
 <a id="4.1"></a>
-## 4.1 Facts & Falacies 
+## 4.1 Facts & Fallacies 
 The following is a summary of 10 Fallacies found in [Facts and Fallacies of Software Engineering](https://learning.oreilly.com/library/view/facts-and-fallacies/0321117425/ch07.html) 
 
 ### List of Fallacies
@@ -288,13 +288,13 @@ Here is a one-sentence summary of the first 6 Fallacies:
 
 These ideas connect strongly to Brooks' *No Silver Bullet*: both authors argue that software development is fundamentally a people-and-complexity problem, not one that can be solved by a single metric, methodology, or management technique. 
 
-**About the Life Cyle**  
+**About the Life Cycle**  
 
 7. Random test input is a good way to optimize testing.  
 8. “Given enough eyeballs, all bugs are shallow.”  
 9. The way to predict future maintenance costs and to make product replacement decisions is to look at past cost data.
 
-A concise takeaway of falacies 6-9 is:
+A concise takeaway of Fallacies 6-9 is:
 
 > Software life-cycle activities such as testing, reviews, and maintenance are more complicated than popular slogans suggest. Effective software engineering depends on informed judgment and evidence-based practices rather than appealing but unsupported rules of thumb.
 
@@ -569,7 +569,7 @@ All of these come from [Laws of Software Engineering](https://lawsofsoftwareengi
 
 6. **CAP Theorem** - Distributed systems can guarantee only two of consistency, availability, and partition tolerance at the same time.
 
-7. **Second-System Effect** - Successful first systems are often followed by overengineered replacements.
+7. **Second-System Effect** - Successful first systems are often followed by over-engineered replacements.
 
 8. **Fallacies of Distributed Computing** - Designers often make incorrect assumptions about networks and distributed environments.
 
